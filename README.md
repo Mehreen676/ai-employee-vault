@@ -1,55 +1,95 @@
-# Personal AI Employee � Bronze Tier
+# AI Employee Vault (Bronze Tier) — Hackathon 0
 
-## Overview
-This project implements a Local-First Autonomous AI Employee using Claude Code and Obsidian.
+A simple **Personal AI Employee** workflow using an Obsidian vault + local Python automation.
 
-The system follows a Perception ? Reasoning ? Action workflow:
+---
 
-- Watcher monitors /Inbox
-- Files move to /Needs_Action
-- Claude processes tasks using Agent Skills
-- Processed tasks move to /Done
+## ✅ What this does (Bronze Tier)
 
-## Architecture
+- You drop a task note (markdown) into **/Inbox**
+- `watcher.py` moves it to **/Needs_Action**
+- `processor.py` reads the task, rewrites it into a processed format (adds AI summary + status)
+- Then moves the completed file to **/Done**
+- Skill documentation lives in **/skills** (Agent Skill format)
 
-### 1. Memory Layer
-- Obsidian Vault
-- Dashboard.md
-- Company_Handbook.md
+---
 
-### 2. Perception Layer
-- Python File Watcher
+## 📁 Vault Structure
 
-### 3. Reasoning Layer
-- Claude Code
-- process_task.SKILL.md
+AI_Employee_Vault/
+├── Inbox/
+├── Needs_Action/
+├── Done/
+├── skills/
+│ └── process_task.SKILL.md
+├── specs/
+├── Company_Handbook.md
+├── Dashboard.md
+├── Welcome.md
+├── CLAUDE.md
+├── prompt_history.md
+├── watcher.py
+└── processor.py
 
-### 4. Workflow
-Inbox ? Needs_Action ? Claude Processing ? Done
 
-## Bronze Tier Features (PDF Compliant)
+---
 
-- Obsidian Vault Setup
-- One Working Watcher
-- Claude Read/Write Vault
-- Agent Skills Implementation
-- Structured Task Processing
-- Git Version Control
+## ⚙️ Requirements
 
-## Security
+- Python 3.x
+- Obsidian (optional but recommended)
 
-- Local-first architecture
-- No credentials stored in vault
-- Manual execution of Claude
-- No external auto-actions
+---
 
-## How To Run
+## 🚀 How to Run
 
-1. Drop a .md file inside /Inbox
-2. Run: python watcher.py
-3. Run Claude and process tasks
-4. File moves to /Done
+### 1️⃣ Start the watcher (Inbox → Needs_Action)
 
-## Status
+```powershell
+cd C:\Users\Zohair\Desktop\AI_Employee_Vault
+python watcher.py
 
-Bronze Tier Complete
+Now create a new task note inside Inbox
+Example: skill_test.md
+2️⃣ Process tasks (Needs_Action → Done)
+
+Open another terminal:
+
+cd C:\Users\Zohair\Desktop\AI_Employee_Vault
+python processor.py
+
+🧠 Agent Skill (Bronze)
+
+All AI functionality is described as an Agent Skill:
+
+skills/process_task.SKILL.md
+
+✅ Bronze Tier Status
+
+    Obsidian vault created
+
+    Inbox / Needs_Action / Done folders
+
+    Watcher script working
+
+    Processor script working
+
+    Agent Skill documented
+
+    Tasks move through the workflow end-to-end
+
+📌 Notes
+
+This is a Bronze Tier implementation (local workflow).
+
+Future upgrades (Silver / Gold):
+
+    Background daemon
+
+    Multiple skills
+
+    Approval workflows
+
+    Cloud sync
+
+    API integration
